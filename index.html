@@ -1162,14 +1162,16 @@ function resultHTML(){
   h += '<div class="sec" style="margin-top:20px"><div class="trap"><span class="tx">AVOID</span><p>' + r.trap + '</p></div></div>';
 
   /* 오늘 기준 실상품 — 대표 4유형에만 들어 있고, 나머지 조합은 통째로 숨김 */
+  var comboKey = state.form + '-' + state.purpose + '-' + state.budget;
+  var hasPicks = !!(document.querySelector('#pickBank .picks[data-combo="' + comboKey + '"]'));
   h += '<div class="sec picksSec" id="picksSec" hidden>'
      + '<div class="secHead"><span class="secNo">03</span><h3>오늘 기준 추천 실상품 (직접 확인)</h3></div>'
      + '<p class="pickIntro">쿠팡 파트너스 상품 검색 API로 2026-12-17에 조회한 판매 중 상품입니다. 아래 스펙과 가장 가까운 모델만 골랐고, 가격·재고는 수시로 바뀝니다.</p>'
      + '<div id="pickSlot"></div></div>';
 
-  /* 특가 링크 — 체크포인트·함정 바로 아래, 액션 버튼 근처 */
+  /* 특가 링크 — 체크포인트·함정 바로 아래, 액션 버튼 근처 (번호는 실상품 블록 유무에 맞춤) */
   h += '<div class="sec ctaSec" id="ctaSec">'
-     + '<div class="secHead"><span class="secNo">04</span><h3>조건에 맞는 특가</h3></div>'
+     + '<div class="secHead"><span class="secNo">' + (hasPicks ? '04' : '03') + '</span><h3>조건에 맞는 특가</h3></div>'
      + '<div id="ctaSlot"></div></div>';
 
   /* 액션 */
