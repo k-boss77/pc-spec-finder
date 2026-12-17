@@ -871,6 +871,30 @@ var busy = false;
 var fromResult = false; // 결과에서 조건만 고칠 때는 고른 즉시 결과로 돌아감
 var restored = false;   // 새로고침으로 되살린 '이전 진단 결과' 인지
 
+/* 상거래 정적 노드(#resultCta·.picks)는 결과가 나오면 #view 안 슬롯으로 옮겨 쓴다.
+   그 상태로 render()가 #view.innerHTML 을 갈아엎으면 노드가 DOM 에서 사라지므로(특히 첫 진단 직후
+   '실상품·특가 버튼이 비는' 버그), 파일에 적힌 원본 노드를 여기서 한 번 잡아 두고
+   render() 직전에 bank 로 되돌려 놓는다. href 는 계속 파일에 적힌 정적 <a href> 그대로다. */
+var ctaNode = document.getElementById('resultCta');
+var ctaBankEl = document.getElementById('ctaBank');
+var pickBankEl = document.getElementById('pickBank');
+var pickGroups = pickBankEl ? Array.prototype.slice.call(pickBankEl.querySelectorAll('.picks')) : [];
+
+/* 결과 노드를 bank(hidden)로 되돌린다 — #view 를 덮어쓰기 전에 반드시 호출 */
+function parkCommerce(){
+  if(ctaNode && ctaBankEl && ctaNode.parentNode !== ctaBankEl) ctaBankEl.appendChild(ctaNode);
+  for(var i=0;i<pickGroups.length;i++){
+    if(pickBankEl && pickGroups[i].parentNode !== pickBankEl) pickBankEl.appendChild(pickGroups[i]);
+  }
+}
+
+function hasPickGroup(key){
+  for(var i=0;i<pickGroups.length;i++){
+    if(pickGroups[i].getAttribute('data-combo') === key) return true;
+  }
+  return false;
+}
+
 function store(k, v){ try{ localStorage.setItem(KEYS[k], v); }catch(e){} }
 function load(k){ try{ return localStorage.getItem(KEYS[k]); }catch(e){ return null; } }
 
@@ -1163,7 +1187,7 @@ function resultHTML(){
 
   /* 오늘 기준 실상품 — 대표 4유형에만 들어 있고, 나머지 조합은 통째로 숨김 */
   var comboKey = state.form + '-' + state.purpose + '-' + state.budget;
-  var hasPicks = !!(document.querySelector('#pickBank .picks[data-combo="' + comboKey + '"]'));
+  var hasPicks = hasPickGroup(comboKey);
   h += '<div class="sec picksSec" id="picksSec" hidden>'
      + '<div class="secHead"><span class="secNo">03</span><h3>오늘 기준 추천 실상품 (직접 확인)</h3></div>'
      + '<p class="pickIntro">쿠팡 파트너스 상품 검색 API로 2026-12-17에 조회한 판매 중 상품입니다. 아래 스펙과 가장 가까운 모델만 골랐고, 가격·재고는 수시로 바뀝니다.</p>'
@@ -1187,6 +1211,7 @@ function resultHTML(){
 function render(scrollTop){
   renderProgress();
   var v = document.getElementById('view');
+  parkCommerce();   // #view 를 갈아엎기 전에 정적 상거래 노드를 bank 로 대피시킨다
   v.innerHTML = (step >= 4) ? resultHTML() : stepHTML(step);
   syncCommerce();
   bind();
@@ -1200,8 +1225,8 @@ function syncCommerce(){
   var done = (step >= 4) && state.form && state.purpose && state.budget !== null && state.priority;
   var key = done ? (state.form + '-' + state.purpose + '-' + state.budget) : '';
 
-  var cta = document.getElementById('resultCta');
-  var ctaBank = document.getElementById('ctaBank');
+  var cta = ctaNode || document.getElementById('resultCta');
+  var ctaBank = ctaBankEl || document.getElementById('ctaBank');
   var slot = document.getElementById('ctaSlot');
   if(cta){
     if(done && slot){ if(cta.parentNode !== slot) slot.appendChild(cta); }
@@ -1217,11 +1242,11 @@ function syncCommerce(){
     if(foot) foot.style.display = done ? '' : 'none';
   }
 
-  var pb = document.getElementById('pickBank');
+  var pb = pickBankEl || document.getElementById('pickBank');
   var pslot = document.getElementById('pickSlot');
   var psec = document.getElementById('picksSec');
-  if(pb){
-    var groups = pb.querySelectorAll('.picks');
+  if(pb && pickGroups.length){
+    var groups = pickGroups;   // 슬롯으로 옮겨진 그룹도 계속 찾도록 파일 원본 노드를 그대로 쓴다
     var any = false;
     for(var g=0; g<groups.length; g++){
       var hit = done && groups[g].getAttribute('data-combo') === key;
