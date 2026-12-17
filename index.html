@@ -1,0 +1,1035 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>노트북·PC 스펙 추천기 — 용도·예산 4문항 진단</title>
+
+<link rel="canonical" href="https://k-boss77.github.io/pc-spec-finder/">
+<meta name="description" content="노트북인지 데스크탑인지, 주 용도와 예산, 우선순위 4문항만 고르면 CPU·램·SSD·그래픽·화면 기준의 권장 스펙표와 실무자 구매 체크포인트, 피해야 할 함정 스펙을 바로 보여 줍니다. 무료.">
+<meta name="keywords" content="노트북 추천, 노트북 스펙, 데스크탑 견적, 예산별 노트북, 사무용 노트북, 영상편집 노트북, 코딩 노트북, 게이밍 노트북, PC 사양 추천">
+<meta name="author" content="Spec Finder">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#F5F3EE" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://k-boss77.github.io/pc-spec-finder/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="Spec Finder">
+<meta property="og:title" content="노트북·PC 스펙 추천기 — 용도·예산 4문항 진단">
+<meta property="og:description" content="4문항, 탭 4번. 예산과 쓰임만 고르면 권장 스펙표 + 실무 체크포인트 3가지 + 피해야 할 함정 스펙을 뽑아 드립니다.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="노트북·PC 스펙 추천기 — 4문항 진단">
+<meta name="twitter:description" content="용도·예산·우선순위만 고르면 권장 스펙과 구매 체크포인트가 바로 나옵니다.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "노트북·PC 스펙 추천기",
+  "url": "https://k-boss77.github.io/pc-spec-finder/",
+  "alternateName": "PC Spec Finder",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "컴퓨터 구매 가이드",
+  "operatingSystem": "웹 브라우저 (모바일·데스크탑)",
+  "browserRequirements": "JavaScript 필요",
+  "inLanguage": "ko",
+  "isAccessibleForFree": true,
+  "isFamilyFriendly": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "KRW",
+    "availability": "https://schema.org/InStock"
+  },
+  "description": "형태(노트북·데스크탑), 주 용도, 예산, 우선순위 4문항으로 CPU·램·SSD·그래픽·화면의 권장 스펙과 실무 구매 체크포인트, 피해야 할 함정 스펙을 제시하는 무료 진단 도구.",
+  "featureList": [
+    "4문항 용도별 스펙 진단",
+    "예산 구간별 권장 사양표",
+    "실무자 구매 체크포인트 3가지",
+    "피해야 할 함정 스펙 경고",
+    "결과 텍스트 복사"
+  ],
+  "audience": {
+    "@type": "Audience",
+    "audienceType": "노트북·데스크탑 구매자"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "노트북 램 16GB와 32GB, 뭐가 맞나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "문서·인강은 16GB면 충분하고, 코딩·영상 편집은 32GB가 2026년 기준 안정선입니다. 램이 온보드(납땜)면 나중에 늘릴 수 없으니, 16GB로 시작할 때는 SO-DIMM 슬롯이 있는 모델을 고르세요."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "예산 100만 원이면 노트북과 데스크탑 중 뭐가 낫나요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 예산이면 데스크탑이 20~40% 더 높은 성능입니다. 들고 다닐 일이 주 1회 이상이면 노트북, 아니라면 데스크탑이 정답입니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "RTX 4060 노트북인데 TGP가 왜 중요한가요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "같은 RTX 4060이라도 전력(TGP) 60W와 140W는 성능 차이가 30% 이상 납니다. 스펙표의 GPU 이름만 보고 고르면 같은 돈에 느린 제품을 살 수 있습니다."
+      }
+    }
+  ]
+}
+</script>
+
+<style>
+:root{
+  color-scheme: light dark;
+  --paper:#F5F3EE;
+  --paper-2:#EBE8E0;
+  --ink:#16150F;
+  --muted:#6C685D;
+  --rule:#D6D2C5;
+  --accent:#C43A1D;
+  --mono:'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans:'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --paper:#141412;
+    --paper-2:#1D1C19;
+    --ink:#EDEAE1;
+    --muted:#9C978B;
+    --rule:#34332C;
+    --accent:#FF5B39;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  -webkit-text-size-adjust:100%;
+  overflow-x:hidden;
+}
+button{font-family:inherit;color:inherit}
+a{color:inherit}
+::selection{background:rgba(196,58,29,.24)}
+
+.wrap{
+  max-width:1180px;
+  margin:0 auto;
+  padding:22px 18px calc(34px + env(safe-area-inset-bottom));
+}
+@media (min-width:900px){
+  .wrap{
+    display:grid;
+    grid-template-columns:350px minmax(0,1fr);
+    column-gap:64px;
+    align-items:start;
+    padding:44px 40px 64px;
+  }
+  .foot{grid-column:1 / -1;padding-left:414px}
+}
+
+/* ── masthead ── */
+.top{border-top:3px solid var(--ink);padding-top:13px}
+@media (min-width:900px){
+  .top{position:sticky;top:44px;border-top-width:3px}
+}
+.kicker{
+  display:flex;align-items:center;gap:8px;
+  font:500 10.5px/1 var(--mono);
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.kicker .mark{width:9px;height:9px;background:var(--accent);display:inline-block}
+.kicker .sep{opacity:.45}
+h1{
+  margin:12px 0 0;
+  font-size:clamp(30px, 8.4vw, 43px);
+  line-height:1.02;
+  letter-spacing:-.038em;
+  font-weight:800;
+}
+@media (min-width:900px){ h1{font-size:42px} }
+h1 .accent{color:var(--accent)}
+.lede{
+  margin:14px 0 0;
+  font-size:13.5px;
+  line-height:1.68;
+  color:var(--muted);
+  max-width:36ch;
+}
+.lede b{color:var(--ink);font-weight:650}
+
+/* ── progress rail ── */
+.progress{display:flex;gap:7px;margin-top:22px}
+.seg{flex:1;min-width:0;border-top:2px solid var(--rule);padding-top:6px}
+.seg .sn{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+.seg .sl{display:block;margin-top:4px;font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.done{border-top-color:var(--ink)}
+.seg.done .sn{color:var(--ink)}
+.seg.on{border-top-color:var(--accent)}
+.seg.on .sn{color:var(--accent);font-weight:700}
+.seg.on .sl{color:var(--ink)}
+
+/* ── step ── */
+.step,.res{
+  margin-top:26px;
+  animation:rise .3s cubic-bezier(.2,.7,.3,1) both;
+}
+@media (min-width:900px){ .step,.res{margin-top:0} }
+@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){ .step,.res{animation:none} }
+
+.step{border-top:1px solid var(--ink);padding-top:16px}
+.qhead{display:flex;gap:10px;align-items:baseline}
+.qno{font:600 11px/1 var(--mono);color:var(--accent);padding-top:6px}
+.qhead h2{
+  margin:0;
+  font-size:clamp(19px,5vw,23px);
+  line-height:1.3;
+  letter-spacing:-.022em;
+  font-weight:750;
+}
+.qsub{margin:7px 0 0 26px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+
+.opts{margin-top:16px;border-bottom:1px solid var(--rule);max-width:640px}
+.opt{
+  display:grid;grid-template-columns:24px minmax(0,1fr) 14px;
+  gap:11px;align-items:center;
+  width:100%;text-align:left;
+  background:none;border:0;border-top:1px solid var(--rule);
+  padding:14px 4px;
+  cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  transition:background .12s ease, padding-left .12s ease;
+}
+.opt:active{background:var(--paper-2)}
+.opt .onum{font:500 10.5px/1 var(--mono);color:var(--muted);padding-top:3px}
+.opt .obody{min-width:0}
+.opt .ot{display:block;font-size:16px;font-weight:700;letter-spacing:-.015em;line-height:1.3;overflow-wrap:anywhere}
+.opt .os{display:block;margin-top:4px;font-size:12px;line-height:1.4;color:var(--muted)}
+.opt .oarrow{font:400 13px/1 var(--mono);color:var(--muted);opacity:.55;text-align:right}
+.opt.sel{background:var(--ink);color:var(--paper);padding-left:12px}
+.opt.sel .onum,.opt.sel .os{color:var(--paper);opacity:.62}
+.opt.sel .oarrow{color:var(--accent);opacity:1}
+.opt:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+.stepfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;max-width:640px}
+.linkbtn{
+  background:none;border:0;padding:6px 0;cursor:pointer;
+  font:500 12px/1 var(--mono);letter-spacing:.02em;color:var(--muted);
+  border-bottom:1px solid transparent;
+}
+.linkbtn:hover{border-bottom-color:var(--rule)}
+.hint{font:500 10.5px/1.4 var(--mono);letter-spacing:.06em;color:var(--muted);opacity:.8}
+
+/* ── result ── */
+.res{border-top:3px solid var(--ink);padding-top:15px}
+.reshead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.reshead > div{min-width:0}
+.rlabel{font:500 10px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.typeCode{
+  flex:0 0 auto;
+  margin-top:2px;
+  border:1px solid var(--ink);
+  padding:5px 7px 4px;
+  font:600 10.5px/1 var(--mono);
+  letter-spacing:.09em;
+  white-space:nowrap;
+}
+.res h2{
+  margin:10px 0 0;
+  font-size:clamp(23px,6.4vw,31px);
+  line-height:1.14;
+  letter-spacing:-.034em;
+  font-weight:800;
+}
+.resSub{margin:7px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{
+  border:1px solid var(--rule);background:none;cursor:pointer;
+  padding:5px 9px 4px;
+  font:500 11.5px/1.2 var(--sans);
+  color:var(--muted);
+  -webkit-tap-highlight-color:transparent;
+}
+.chip:active{background:var(--paper-2)}
+.chip .cx{font-family:var(--mono);font-size:10px;opacity:.55;margin-left:5px}
+
+.sec{margin-top:26px;max-width:640px}
+.secHead{display:flex;align-items:baseline;gap:8px;border-bottom:1px solid var(--ink);padding-bottom:6px}
+.secNo{font:600 10px/1 var(--mono);color:var(--accent);letter-spacing:.08em}
+.secHead h3{margin:0;font-size:13px;font-weight:750;letter-spacing:.005em}
+
+.spec{margin:0}
+.specRow{
+  display:grid;grid-template-columns:66px minmax(0,1fr);gap:11px;
+  padding:9px 0;border-bottom:1px dotted var(--rule);
+}
+.specK{font:500 9.5px/1.5 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);padding-top:2px;word-break:break-word}
+.specV{font-size:13.5px;line-height:1.5;font-weight:600;letter-spacing:-.005em}
+.specRow.prio{border-bottom-style:solid;border-bottom-color:var(--rule)}
+.specRow.prio .specK{color:var(--accent)}
+.specRow.prio .specV{color:var(--accent);font-weight:650}
+.specRow.price{border-bottom:1px solid var(--ink)}
+.specRow.price .specV{font:600 14.5px/1.4 var(--mono);letter-spacing:-.01em}
+.note{
+  margin:10px 0 0;padding:9px 0 9px 11px;
+  border-left:2px solid var(--rule);
+  font-size:12.5px;line-height:1.55;color:var(--muted);
+}
+
+.checks{list-style:none;margin:0;padding:0}
+.checks li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:9px;padding:11px 0;border-bottom:1px dotted var(--rule)}
+.checks .cn{font:600 10.5px/1.4 var(--mono);color:var(--accent);padding-top:2px}
+.checks p{margin:0;font-size:13.5px;line-height:1.55;font-weight:500}
+
+.trap{
+  margin-top:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;
+  border:1px solid var(--ink);border-left:4px solid var(--accent);
+  padding:12px 13px;
+}
+.trap .tx{font:600 9.5px/1.4 var(--mono);letter-spacing:.12em;color:var(--accent);padding-top:2px}
+.trap p{margin:0;font-size:13px;line-height:1.55;font-weight:650}
+
+.cta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:24px;padding:16px 16px;
+  background:var(--ink);color:var(--paper);text-decoration:none;
+  max-width:640px;
+  -webkit-tap-highlight-color:transparent;
+  transition:opacity .12s ease;
+}
+.cta:active{opacity:.86}
+.cta[hidden]{display:none}
+.cta .cl{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.13em;opacity:.6}
+.cta .ct{display:block;margin-top:5px;font-size:15.5px;font-weight:750;letter-spacing:-.02em}
+.cta .car{font:400 17px/1 var(--mono);color:var(--accent);flex:0 0 auto}
+.ctaFoot{
+  margin:8px 0 0;max-width:640px;
+  font:400 10.5px/1.5 var(--mono);color:var(--muted);letter-spacing:.01em;
+}
+
+.acts{display:flex;gap:9px;margin-top:12px;max-width:640px}
+.btn{
+  flex:1;min-width:0;cursor:pointer;
+  border:1px solid var(--ink);background:none;
+  padding:13px 8px;
+  font-size:12.5px;font-weight:700;letter-spacing:-.01em;
+  -webkit-tap-highlight-color:transparent;
+}
+.btn:active{background:var(--paper-2)}
+.btn.ghost{border-color:var(--rule);color:var(--muted)}
+.btn.ok{border-color:var(--accent);color:var(--accent)}
+
+/* ── copy sheet ── */
+.sheet{
+  position:fixed;inset:0;z-index:50;
+  background:color-mix(in srgb, var(--ink) 55%, transparent);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+}
+.sheet .inner{background:var(--paper);border:1px solid var(--ink);width:536px;max-width:100%;padding:15px}
+.sheet h4{margin:0 0 4px;font-size:14px;font-weight:750;letter-spacing:-.02em}
+.sheet .sheetmsg{margin:8px 0 0;font-size:11.5px;line-height:1.5;color:var(--accent);min-height:17px}
+.sheet p{margin:0 0 10px;font-size:12px;line-height:1.5;color:var(--muted)}
+.sheet .copybox{
+  width:100%;height:210px;overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  background:var(--paper-2);color:var(--ink);
+  border:1px solid var(--rule);padding:10px;
+  font:400 11.5px/1.65 var(--mono);
+  white-space:pre-wrap;word-break:break-word;
+  -webkit-user-select:text;user-select:text;
+}
+.sheet .copybox::selection{background:rgba(196,58,29,.24)}
+.sheet .acts{margin-top:10px}
+
+/* ── footer ── */
+.foot{margin-top:34px;padding-top:12px;border-top:1px solid var(--rule)}
+.foot p{margin:0;font-size:11.5px;line-height:1.6;color:var(--muted);max-width:52ch}
+.foot .mono{margin-top:8px;font:500 9.5px/1.4 var(--mono);letter-spacing:.13em;text-transform:uppercase;opacity:.75}
+.faq{margin-bottom:18px;max-width:640px}
+.faq details{border-bottom:1px dotted var(--rule)}
+.faq summary{
+  cursor:pointer;list-style:none;padding:11px 18px 11px 0;position:relative;
+  font-size:13px;font-weight:650;letter-spacing:-.01em;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:'+';position:absolute;right:2px;top:9px;font:400 14px/1 var(--mono);color:var(--accent)}
+.faq details[open] summary::after{content:'\2212'}
+.faq details p{margin:0 0 12px;font-size:12.5px;line-height:1.65;color:var(--muted)}
+
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="kicker"><span class="mark"></span>Spec Finder<span class="sep">·</span>무료 진단</div>
+    <h1>용도에 딱 맞는<br><span class="accent">노트북·PC</span> 스펙</h1>
+    <p class="lede">4문항, 탭 4번. 예산과 쓰임만 고르면 실제 구매에 쓰는 <b>권장 스펙표</b>와 <b>실무 체크포인트 3가지</b>, <b>피해야 할 함정</b>까지 바로 뽑아 드립니다.</p>
+    <div class="progress" id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="view"></main>
+
+  <div id="resultCta" style="display:none;max-width:640px">
+    <!-- 형태×용도×예산 32조합. href 는 쿠팡 파트너스 공식 /deeplink API 응답을 그대로 쓴 정적 링크라
+         미니앱(iPhone)에서도 <a href> 기본 동작으로 열린다. 선택 조합만 JS 가 hidden 을 푼다. -->
+    <a class="cta" data-combo="laptop-office-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntUOdxtI"><span><span class="cl">COUPANG PARTNERS · 노트북 사무용 가성비 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-office-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntUQOaaG"><span><span class="cl">COUPANG PARTNERS · 사무용 노트북 16GB 15.6인치</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-office-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntUUtVZI"><span><span class="cl">COUPANG PARTNERS · 사무용 노트북 2.8K OLED 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-office-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntUXHJ9M"><span><span class="cl">COUPANG PARTNERS · 노트북 사무용 고성능 32GB OLED</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-creative-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntU0HTcy"><span><span class="cl">COUPANG PARTNERS · 노트북 영상편집 입문 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-creative-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntU3z61A"><span><span class="cl">COUPANG PARTNERS · 영상편집 노트북 RTX 3050 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-creative-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntU7fSQC"><span><span class="cl">COUPANG PARTNERS · 영상편집 노트북 RTX 4060 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-creative-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntVaVrSS"><span><span class="cl">COUPANG PARTNERS · 영상편집 노트북 RTX 4070 3K OLED</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-dev-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntVdNFHU"><span><span class="cl">COUPANG PARTNERS · 노트북 코딩 개발 입문 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-dev-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntVhtrwW"><span><span class="cl">COUPANG PARTNERS · 개발자 노트북 32GB 1TB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-dev-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWDtuns"><span><span class="cl">COUPANG PARTNERS · 개발자 노트북 RTX 4050 32GB 2.8K</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-dev-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWGTTAO"><span><span class="cl">COUPANG PARTNERS · 개발자 노트북 64GB 2TB 고성능</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-gaming-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWJP6CO"><span><span class="cl">COUPANG PARTNERS · 게이밍 노트북 RTX 3050 144Hz</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-gaming-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWMg3ps"><span><span class="cl">COUPANG PARTNERS · 게이밍 노트북 RTX 3050 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-gaming-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWPqSmy"><span><span class="cl">COUPANG PARTNERS · 게이밍 노트북 RTX 4060 QHD 165Hz</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="laptop-gaming-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWSO23w"><span><span class="cl">COUPANG PARTNERS · 게이밍 노트북 RTX 5070 240Hz</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-office-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWVLf5w"><span><span class="cl">COUPANG PARTNERS · 데스크탑 본체 사무용 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-office-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntWYccSa"><span><span class="cl">COUPANG PARTNERS · 데스크탑 본체 모니터 포함 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-office-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntW0MPy8"><span><span class="cl">COUPANG PARTNERS · 데스크탑 RTX 4060 본체 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-office-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntW3To72"><span><span class="cl">COUPANG PARTNERS · 데스크탑 4K 모니터 포함 고성능</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-creative-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYo4S6K"><span><span class="cl">COUPANG PARTNERS · 영상편집 데스크탑 본체 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-creative-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYtjRbU"><span><span class="cl">COUPANG PARTNERS · 영상편집 조립PC RTX 3060 12GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-creative-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYwxFlY"><span><span class="cl">COUPANG PARTNERS · 영상편집 조립PC RTX 5060 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-creative-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYzxOoK"><span><span class="cl">COUPANG PARTNERS · 영상편집 워크스테이션 RTX 5070 Ti 64GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-dev-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYEGPgi"><span><span class="cl">COUPANG PARTNERS · 개발용 데스크탑 본체 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-dev-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYIVNls"><span><span class="cl">COUPANG PARTNERS · 개발용 조립PC RTX 3060 32GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-dev-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYL4oDY"><span><span class="cl">COUPANG PARTNERS · 개발용 조립PC 64GB RTX 4060 Ti 16GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-dev-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYP1LA4"><span><span class="cl">COUPANG PARTNERS · 개발용 워크스테이션 128GB</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-gaming-0" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYTxaTd"><span><span class="cl">COUPANG PARTNERS · 게이밍PC 본체 RTX 3060</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-gaming-1" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jyntYXn7ka"><span><span class="cl">COUPANG PARTNERS · 게이밍PC RTX 4060 본체</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-gaming-2" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jynt0hsqrc"><span><span class="cl">COUPANG PARTNERS · 게이밍PC RTX 5060 Ti QHD 165Hz</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <a class="cta" data-combo="desktop-gaming-3" rel="noopener sponsored" hidden href="https://link.coupang.com/a/jynt0k8cge"><span><span class="cl">COUPANG PARTNERS · 게이밍PC RTX 5080 240Hz</span><span class="ct">조건에 맞는 특가 보러 가기</span></span><span class="car" aria-hidden="true">&rarr;</span></a>
+    <p class="ctaFoot">특가 링크에는 쿠팡 파트너스 추적 코드가 포함되어 있고, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 판매처 기준입니다.</p>
+  </div>
+
+  <footer class="foot">
+    <section class="faq">
+      <div class="secHead" style="max-width:640px"><span class="secNo">FAQ</span><h3>구매 전에 가장 많이 막히는 것</h3></div>
+      <details>
+        <summary>노트북 램 16GB와 32GB, 뭐가 맞나요?</summary>
+        <p>문서·인강은 16GB면 충분하고, 코딩·영상 편집은 32GB가 2026년 기준 안전선입니다. 램이 온보드(납땜)면 나중에 늘릴 수 없으니, 16GB로 시작할 때는 SO-DIMM 슬롯이 있는 모델을 고르세요.</p>
+      </details>
+      <details>
+        <summary>예산 100만 원이면 노트북과 데스크탑 중 뭐가 낫나요?</summary>
+        <p>같은 예산이면 데스크탑이 20~40% 더 높은 성능입니다. 들고 다닐 일이 주 1회 이상이면 노트북, 아니라면 데스크탑이 정답입니다.</p>
+      </details>
+      <details>
+        <summary>RTX 4060 노트북인데 TGP가 왜 중요한가요?</summary>
+        <p>같은 RTX 4060이라도 전력(TGP) 60W와 140W는 성능 차이가 30% 이상 납니다. 스펙표의 GPU 이름만 보고 고르면 같은 돈에 느린 제품을 살 수 있습니다.</p>
+      </details>
+    </section>
+    <p>가격은 2026년 국내 유통 시세를 기준으로 한 대략치이고, 실구매가는 판매처·시점·카드할인에 따라 달라집니다. 이 도구는 모델명을 지정하는 대신 <b>스펙 기준</b>을 잡아 주는 진단기입니다.</p>
+    <p class="mono">Spec Finder — free tool / ver 1.0</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════════════ 데이터 ══════════════════ */
+
+var FORM = { laptop:{label:'노트북', short:'노트북', code:'L'}, desktop:{label:'데스크탑', short:'데스크탑', code:'D'} };
+
+var PURPOSE = {
+  office:   {label:'문서·사무·인강', short:'문서·사무용', sub:'엑셀·PPT·웹서핑·인강', code:'O'},
+  creative: {label:'사진·영상 편집', short:'사진·영상 편집용', sub:'포토샵·프리미어·라이트룸', code:'C'},
+  dev:      {label:'코딩·AI·멀티태스킹', short:'개발·AI 작업용', sub:'IDE·도커·로컬 LLM·듀얼 모니터', code:'V'},
+  gaming:   {label:'게임 (롤·배그·스팀)', short:'게임용', sub:'롤·배그·스팀 AAA', code:'G'}
+};
+
+var BUDGET = [
+  {label:'60만 원 이하', sub:'알뜰 구간 · 사무·인강 중심', code:'1'},
+  {label:'60~100만 원', sub:'가장 무난한 구간', code:'2'},
+  {label:'100~150만 원', sub:'편집·게임까지 노리는 구간', code:'3'},
+  {label:'150만 원 이상', sub:'고성능 · 장기 사용', code:'4'}
+];
+
+var PRIORITY = {
+  value:   {label:'가성비', sub:'같은 돈이면 스펙 높은 쪽', code:'a'},
+  portable:{label:'휴대성', sub:'무게·배터리 우선', code:'b', subDesktop:'책상 공간·작은 본체'},
+  display: {label:'화면·색감', sub:'밝기·색재현·해상도', code:'c'},
+  quiet:   {label:'조용함·확장성', sub:'팬 소음·램 슬롯·업그레이드', code:'d', subDesktop:'팬 소음·파워 여유·슬롯'}
+};
+
+/* 형태 × 용도 × 예산 → 권장 스펙 */
+var SPECS = {
+  laptop: {
+    office: [
+      {cpu:'Core i5-1235U · Ryzen 5 7530U 급', ram:'16GB (듀얼채널)', ssd:'512GB NVMe', gpu:'내장 (Iris Xe · Radeon)', disp:'15.6인치 FHD IPS 250~300nit', body:'1.6kg 전후 · 6~8시간', price:'52~62만 원'},
+      {cpu:'Core Ultra 5 125U · Ryzen 7 7735U', ram:'16GB LPDDR5', ssd:'512GB (1TB 권장)', gpu:'내장 Arc · Radeon 780M', disp:'14인치 FHD+ IPS 300nit · sRGB 100%', body:'1.2~1.4kg · 10시간 이상', price:'79~99만 원'},
+      {cpu:'Core Ultra 7 155U · Ryzen 7 8840U', ram:'16~32GB', ssd:'1TB', gpu:'내장', disp:'14인치 2.8K OLED 400nit', body:'1.1~1.3kg · 12시간+', price:'110~145만 원'},
+      {cpu:'Core Ultra 7 258V · Ryzen AI 7 350', ram:'32GB LPDDR5X', ssd:'1TB', gpu:'내장 (Arc 140V)', disp:'14인치 2.8K OLED 500nit · 터치 옵션', body:'1.0~1.2kg · 15시간+', price:'160~210만 원'}
+    ],
+    creative: [
+      {cpu:'Ryzen 7 7730U · Core i5-12450H', ram:'16GB 듀얼채널 (필수)', ssd:'512GB + 외장 SSD 1TB', gpu:'내장 (프록시 편집 전제)', disp:'15.6인치 FHD IPS sRGB 100% 최소', body:'1.7kg · 6시간', price:'55~62만 원', note:'이 예산에서는 패널 색 정확도가 부족합니다. 외장 모니터와 보정 장비를 예산에 함께 넣으세요.'},
+      {cpu:'Core Ultra 5 125H · Ryzen 7 8845HS', ram:'32GB (16GB 슬롯형으로 시작)', ssd:'1TB (두 번째 M.2 슬롯 확인)', gpu:'RTX 3050 6GB · Radeon 780M', disp:'15.6인치 2.5K IPS 400nit sRGB 100%', body:'1.7~1.9kg · 7시간', price:'88~99만 원'},
+      {cpu:'Ryzen 7 8845HS · Core Ultra 7 155H', ram:'32GB', ssd:'1TB + 1TB', gpu:'RTX 4060 8GB (TGP 100W+)', disp:'16인치 2.5K 165Hz 400nit · DCI-P3 90%+', body:'1.9~2.1kg · 6시간', price:'128~148만 원'},
+      {cpu:'Ryzen AI 9 HX 370 · Core Ultra 9 185H', ram:'32~64GB', ssd:'1~2TB', gpu:'RTX 4070 8GB 이상', disp:'16인치 3K OLED 500nit · DCI-P3 100%', body:'1.8~2.2kg · 7시간', price:'190~280만 원'}
+    ],
+    dev: [
+      {cpu:'Ryzen 5 7530U · Core i5-1235U', ram:'16GB 듀얼채널', ssd:'512GB NVMe', gpu:'내장', disp:'15.6인치 FHD IPS', body:'1.6kg · 7시간', price:'52~62만 원', note:'도커나 VM을 여러 개 띄우면 16GB도 금방 빠듯해집니다. 램 슬롯이 열려 있는 모델로 고르세요.'},
+      {cpu:'Core Ultra 5 125H · Ryzen 7 7735HS', ram:'16GB + 16GB 추가 = 32GB', ssd:'1TB', gpu:'내장 Arc 8코어 · 780M', disp:'14~15.6인치 2.2K IPS 300nit', body:'1.4~1.7kg · 8시간', price:'85~100만 원'},
+      {cpu:'Ryzen 7 8845HS · Core Ultra 7 155H', ram:'32GB (64GB 확장 가능)', ssd:'1TB 듀얼 슬롯', gpu:'RTX 4050 6GB (로컬 모델 보조)', disp:'14인치 2.8K OLED · 세로 피벗 권장', body:'1.5kg · 8시간', price:'128~148만 원'},
+      {cpu:'Ryzen AI 9 HX 370 · Core Ultra 9 185H', ram:'64GB', ssd:'2TB', gpu:'RTX 4060 8GB 이상 (VRAM 8GB+)', disp:'16인치 3K 120Hz', body:'1.9kg · 9시간', price:'200~260만 원'}
+    ],
+    gaming: [
+      {cpu:'리퍼·중고: Ryzen 5 5600H + GTX 1650', ram:'16GB 듀얼채널', ssd:'512GB', gpu:'GTX 1650 · RTX 2050 (중고·리퍼)', disp:'15.6인치 FHD 120Hz', body:'2.0~2.3kg · 3시간', price:'50~60만 원 (리퍼·중고)', note:'이 예산에 신품 게임 노트북은 사실상 없습니다. 같은 돈이면 데스크탑 조립이 두 배 성능입니다.'},
+      {cpu:'Core i5-12450H · Ryzen 5 7535HS', ram:'16GB 듀얼채널', ssd:'512GB', gpu:'RTX 3050 6GB · RTX 4050 6GB(세일가)', disp:'15.6인치 FHD 144Hz', body:'2.1~2.3kg · 4시간', price:'85~99만 원'},
+      {cpu:'Core i7-13620H · Ryzen 7 7435HS', ram:'16~32GB', ssd:'1TB', gpu:'RTX 4060 8GB (TGP 105W 이상)', disp:'15.6~16인치 QHD 165Hz', body:'2.2~2.4kg · 4시간', price:'125~148만 원'},
+      {cpu:'Core i7-14650HX · Ryzen 9 8940HX', ram:'32GB', ssd:'1TB', gpu:'RTX 5070 8GB (115W+)', disp:'16인치 QHD+ 240Hz', body:'2.4~2.6kg · 4시간', price:'190~260만 원'}
+    ]
+  },
+  desktop: {
+    office: [
+      {cpu:'Ryzen 5 5600GT (내장그래픽)', ram:'16GB DDR4 3200', ssd:'512GB NVMe', gpu:'내장 Vega 7', disp:'별도 — 24인치 FHD 12~15만 원', body:'500W 정격 · 미니타워', price:'45~60만 원 (본체)'},
+      {cpu:'Ryzen 5 7500F · Core i5-12400F', ram:'16GB DDR5', ssd:'1TB NVMe', gpu:'GTX 1650 · RTX 3050 6GB', disp:'24인치 FHD IPS 포함', body:'600W 80+ · 미들타워', price:'82~99만 원 (본체+모니터)'},
+      {cpu:'Ryzen 5 7600 · Core i5-14400F', ram:'32GB DDR5', ssd:'1TB', gpu:'RTX 4060 8GB', disp:'27인치 QHD IPS 포함', body:'700W 80+브론즈', price:'128~148만 원'},
+      {cpu:'Ryzen 7 9700X · Core i5-14600KF', ram:'32~64GB DDR5 6000', ssd:'2TB', gpu:'RTX 5070 12GB', disp:'27인치 4K IPS · 높이조절', body:'850W 80+골드', price:'200~280만 원'}
+    ],
+    creative: [
+      {cpu:'Ryzen 7 5700X · Core i5-12400F', ram:'32GB DDR4', ssd:'512GB NVMe + 1TB HDD', gpu:'GTX 1660 Super 6GB (중고)', disp:'별도 — 색보정은 외장 모니터로', body:'600W 80+', price:'58~65만 원', note:'이 예산에서는 모니터 색 정확도를 기대하기 어렵습니다. 색보정이 필요하면 모니터를 따로 예산에 잡으세요.'},
+      {cpu:'Ryzen 5 7500F · Core i5-13400F', ram:'32GB DDR5', ssd:'1TB', gpu:'RTX 3060 12GB', disp:'모니터 별도 또는 24인치 FHD sRGB', body:'650W 80+브론즈', price:'88~99만 원'},
+      {cpu:'Ryzen 7 7700 · Core i5-14400F', ram:'32GB DDR5', ssd:'1TB + 1TB', gpu:'RTX 5060 8GB · 4060 Ti 세일가', disp:'27인치 QHD 100% sRGB 포함', body:'750W 80+브론즈', price:'135~150만 원'},
+      {cpu:'Ryzen 9 9900X · Core i7-14700K', ram:'64GB DDR5', ssd:'2TB NVMe', gpu:'RTX 5070 Ti 16GB', disp:'27인치 4K IPS 100% sRGB', body:'850W 80+골드', price:'260~350만 원'}
+    ],
+    dev: [
+      {cpu:'Ryzen 5 5600 (6코어)', ram:'32GB DDR4', ssd:'512GB + 1TB', gpu:'GTX 1650 (멀티모니터 출력용)', disp:'듀얼 24인치 FHD', body:'550W 정격', price:'55~62만 원'},
+      {cpu:'Ryzen 7 5700X · Core i5-13400', ram:'32GB', ssd:'1TB NVMe', gpu:'RTX 3060 12GB (VRAM 12GB)', disp:'듀얼 24인치 FHD', body:'650W 80+', price:'92~99만 원'},
+      {cpu:'Ryzen 7 7700 · Core i5-14600', ram:'64GB DDR5', ssd:'1TB + 2TB', gpu:'RTX 4060 Ti 16GB', disp:'27인치 QHD + 24인치 세로', body:'750W 80+', price:'138~150만 원'},
+      {cpu:'Ryzen 9 9900X · Core i7-14700KF', ram:'64~128GB', ssd:'2TB + 2TB', gpu:'RTX 5070 Ti 16GB', disp:'27인치 4K + 세로 서브', body:'850W 80+골드 · 팬 5개', price:'250~330만 원'}
+    ],
+    gaming: [
+      {cpu:'Core i5-12400F · Ryzen 5 5600', ram:'16GB DDR4', ssd:'512GB', gpu:'RTX 3060 12GB (중고·리퍼)', disp:'별도 — 24인치 144Hz 15만 원~', body:'600W 80+', price:'55~62만 원 (본체)', note:'같은 돈이면 본체를 중고 3060으로 맞추고 모니터에 15만 원을 쓰는 편이 낫습니다.'},
+      {cpu:'Ryzen 5 7500F · Core i5-13400F', ram:'32GB DDR5', ssd:'1TB', gpu:'RTX 4060 8GB (세일가)', disp:'별도 또는 24인치 144Hz', body:'600W 80+', price:'88~99만 원'},
+      {cpu:'Ryzen 7 7700 · Core i5-14400F', ram:'32GB DDR5', ssd:'1TB', gpu:'RTX 5060 8GB · 5060 Ti 세일가', disp:'27인치 QHD 165Hz 포함', body:'750W 80+브론즈', price:'130~148만 원'},
+      {cpu:'Ryzen 7 9800X3D', ram:'32GB DDR5 6000', ssd:'2TB', gpu:'RTX 5070 Ti · 5080', disp:'27인치 QHD 240Hz', body:'850W 80+골드', price:'280~400만 원'}
+    ]
+  }
+};
+
+/* 형태 × 용도 × 예산 → 피해야 할 함정 한 줄 */
+var TRAPS = {
+  laptop: {
+    office: [
+      '8GB 램 납땜 모델 — 지금은 되지만 2년 뒤 브라우저 탭 20개에서 버팁니다.',
+      '45% NTSC 저색재현 패널 — 스펙표에 "IPS"만 있고 sRGB 표기가 없는 모델.',
+      '프리도스(윈도우 미포함) 가격 — 결제 단계에서 10만 원이 더 붙습니다.',
+      '"초경량" 문구만 있고 어댑터 무게를 뺀 표기 — 실무게는 400g 더 나갑니다.'
+    ],
+    creative: [
+      '8GB 램 + 내장그래픽으로 "영상편집 가능"이라 쓰는 모델 — 4K에서 바로 막힙니다.',
+      'RTX 3050 4GB(6GB 아님) — 4K 편집과 AI 업스케일에서 VRAM이 먼저 터집니다.',
+      'TGP 60W짜리 "RTX 4060" — 같은 이름이라도 100W 모델보다 20~30% 느립니다.',
+      '"DCI-P3 100%"만 크게 쓰고 밝기 300nit인 패널 — 야외에서 색 판단이 안 됩니다.'
+    ],
+    dev: [
+      '8GB 온보드 램 + 슬롯 0개 — 업그레이드가 원천 봉쇄된 모델.',
+      'M.2 슬롯 1개 모델 — 1TB로 시작하면 나중에 통째로 갈아야 합니다.',
+      '저전력 U 프로세서에 "RTX 4050"을 얹은 얇은 모델 — 발열로 클럭이 반토막 납니다.',
+      '램 32GB인데 LPDDR 온보드 — 64GB가 필요해지면 노트북을 바꿔야 합니다.'
+    ],
+    gaming: [
+      '신품 60만 원대 "게이밍" — 대부분 사무용에 그래픽만 얹은 모델입니다. GPU TGP부터 보세요.',
+      'RTX 3050 4GB — 요즘 배그도 옵션 타협이 필요합니다. 최소 6GB.',
+      'TGP 표기 없는 RTX 4060 — 60W면 데스크탑 3060보다 느립니다.',
+      'QHD 240Hz인데 GPU는 8GB — 해상도를 낮춰야 프레임이 나옵니다.'
+    ]
+  },
+  desktop: {
+    office: [
+      '정격 표기 없는 "500W" 파워 — 부하가 걸리면 꺼지고 부품까지 위험합니다.',
+      '보드·파워 모델명이 없는 완본체 견적 — AS 기간이 1년으로 줄어드는 경우가 많습니다.',
+      '모니터를 끼워 넣은 "포함" 견적 — 패널이 TN이거나 250nit 저가형인 경우가 많습니다.',
+      '내장그래픽도 그래픽카드도 없는 견적 — 화면이 나오지 않습니다.'
+    ],
+    creative: [
+      'GTX 16 시리즈에 "영상편집용" 문구 — NVENC 세대가 낮아 출력이 느립니다. 1660 Super 이상으로 보세요.',
+      '32GB라는데 8GB×4 구성 — 확장 슬롯이 남지 않습니다. 16GB×2를 요구하세요.',
+      '저가 QLC SSD — 캐시가 차면 4K 소스 복사가 100MB/s로 떨어집니다.',
+      '색보정 없이 "sRGB 100%"만 내건 모니터 — 실제 델타E는 5를 넘는 경우가 많습니다.'
+    ],
+    dev: [
+      'HDD만 있는 견적 — 빌드와 도커가 체감 세 배 느립니다. NVMe부터 넣으세요.',
+      '램 32GB인데 슬롯 2개를 모두 사용 — 64GB로 늘릴 수 없습니다.',
+      '로컬 LLM용으로 VRAM 8GB GPU — 14B 모델은 올릴 수 없습니다. 16GB 이상을 보세요.',
+      '미니타워에 240mm 수랭 — 오히려 팬 소음이 큽니다. 타워형 공랭이 조용합니다.'
+    ],
+    gaming: [
+      '채굴 이력 GPU — 벤치 한 번은 통과해도 몇 달 뒤 화면에 아티팩트가 나옵니다.',
+      '"RTX 4060 게이밍 PC" 90만 원 — CPU가 4코어 구형인 경우가 많습니다.',
+      '750W "라벨" 파워 — 12V 출력이 낮은 저가형이면 5060 Ti에서 꺼집니다.',
+      'QHD 240Hz 모니터를 끼운 견적 — 5080으로도 AAA는 144Hz가 한계입니다.'
+    ]
+  }
+};
+
+/* 실무 체크포인트 — 용도별 3개 중 예산 구간에 따라 골라 씀 */
+var CHECK_PURPOSE = {
+  office: [
+    '"IPS"만 적힌 스펙은 절반입니다 — sRGB 100%와 밝기 300nit를 함께 확인하세요. 하루 8시간 보는 화면입니다.',
+    '배터리 "최대 12시간"은 영상 재생 기준입니다. 실제 문서·웹 작업은 그 60~70%로 계산하세요.',
+    '키보드·터치패드·팬 소리는 스펙표에 없습니다. 매장이나 리뷰 영상에서 반드시 확인하세요.'
+  ],
+  creative: [
+    '영상 편집은 램보다 VRAM과 GPU 인코더(NVENC)에서 먼저 걸립니다. 4K면 VRAM 8GB, 6K면 12GB부터입니다.',
+    '패널은 sRGB 100%만으로 부족합니다. DCI-P3 90% 이상과 밝기 400nit를 같이 보세요.',
+    'SSD 두 번째 슬롯(M.2)이 있는지 확인하세요. 캐시·소스용으로 한 장 더 달 수 있으면 체감이 큽니다.'
+  ],
+  dev: [
+    '램 32GB가 2026년 기준 안전선입니다. 16GB면 도커 3개와 브라우저에서 이미 스왑이 납니다.',
+    '로컬 LLM을 돌릴 거면 VRAM 숫자만 보세요. 8GB면 8B 모델, 16GB면 14B 모델까지입니다.',
+    '모니터 세로 피벗과 USB-C 출력(듀얼 60Hz 가능 여부)이 코딩 생산성을 가릅니다.'
+  ],
+  gaming: [
+    'GPU 이름보다 TGP(W)를 보세요. 같은 RTX 4060이라도 60W와 140W는 다른 제품입니다.',
+    '게임용은 발열이 수명입니다. 히트파이프 4개 이상, 흡기구가 가려지지 않는 구조인지 확인하세요.',
+    '모니터 주사율과 GPU를 맞추세요. QHD 165Hz면 최소 RTX 5060 Ti급이 필요합니다.'
+  ]
+};
+
+var CHECK_FORM = {
+  laptop: '노트북은 배터리 보증(1년/2년)과 램 슬롯 유무가 3년 뒤 만족도를 가릅니다. 구매 전 분해 사진을 확인하세요.',
+  desktop: '완본체는 부품명이 적힌 견적서를 요구하세요. 보드·파워 모델명이 없으면 AS가 1년으로 줄어듭니다.'
+};
+
+var CHECK_PRIORITY = {
+  laptop: {
+    value: '최저가 비교에는 배송비·AS 기간·반품 조건까지 넣어 보세요. 10만 원 싼 모델이 2년 뒤 더 비쌉니다.',
+    portable: '무게는 제조사 표기보다 "어댑터 포함"이 200~400g 더 나갑니다. 가방에 넣고 다닐 무게로 계산하세요.',
+    display: '밝기 300nit 미만은 카페·야외에서 어둡습니다. 실내 사무만이라면 250nit도 괜찮습니다.',
+    quiet: '소음은 스펙표에 없습니다. 리뷰의 "팬 소리" 언급과 제로팬 기능을 확인하고, 램·SSD 슬롯 수는 분해 사진으로 보세요.'
+  },
+  desktop: {
+    value: '같은 부품표로 완본체와 조립 견적을 나란히 놓고, 보드·파워 등급 차이를 보세요. 거기서 10만 원이 갈립니다.',
+    portable: '20L 이하 케이스는 GPU 길이(330mm)와 CPU 쿨러 높이 제한이 있습니다. 본체 실치수를 먼저 재 보세요.',
+    display: '높이조절·USB-C 입력·모니터 암까지 보세요. 본체만 좋고 패널이 TN이면 체감이 절반으로 줄어듭니다.',
+    quiet: '소음은 케이스 팬과 파워 팬에서 갈립니다. 120mm 이상 팬 3개와 제로팬 파워를 고르세요.'
+  }
+};
+
+var PRIORITY_TEXT = {
+  laptop: {
+    value: '동급 최저가 비교. 같은 스펙이면 패널·AS·배터리 보증에서 갈립니다.',
+    portable: '무게 1.3kg 이하 · 65W PD 충전 모델을 우선 봅니다.',
+    display: 'sRGB 100% · 400nit 이상 우선. 패널 등급이 예산을 먹습니다.',
+    quiet: '팬 소음 30dB 이하 · 램/SSD 슬롯 2개. 온보드 램 모델은 제외합니다.'
+  },
+  desktop: {
+    value: '부품별 최저가 조립 기준. 완본체는 보드·파워에서 아낍니다.',
+    portable: '본체 20L 이하 미니타워. 책상 위 공간을 먼저 계산합니다.',
+    display: '모니터에 예산 30% 배분. IPS · QHD · 높이조절.',
+    quiet: '타워형 공랭 · 파워 여유 100W · M.2 슬롯 2개. 소음과 확장을 같이 삽니다.'
+  }
+};
+
+/* 용도·우선순위가 부딪히는 지점은 그 조합에 맞춰 따로 씀 */
+var CHECK_OVERRIDE = {
+  'laptop:gaming:portable': '게임용은 배터리로 2~3시간입니다. 이동지에 콘센트가 있는지가 무게보다 중요할 때가 많습니다.',
+  'laptop:creative:portable': '편집용 어댑터도 500g 안팎입니다. 1.6kg 이하 모델은 대개 TGP가 낮으니 "본체 + 어댑터" 무게로 비교하세요.',
+  'laptop:gaming:quiet': '게임용은 소음이 기본값입니다. 팬 소음 45dB 이하 모델을 고르고, 헤드셋을 쓸 거면 제로팬(유휴 시 정지) 유무를 보세요.',
+  'desktop:gaming:quiet': '게임용의 조용함은 결국 팬 3개 이상 + 120mm 이상 팬 + 파워 여유입니다. 수랭은 소음이 아니라 온도용입니다.'
+};
+
+/* 조건이 서로 부딪히는 조합은 솔직하게 말해 줌 */
+var PRIORITY_CONFLICT = {
+  'laptop:gaming:portable': '게임용은 무게 2.1kg 이하 제품이 드뭅니다. 15.6인치 2.1kg 모델을 기준으로 보고, 어댑터 포함 무게로 판단하세요.',
+  'laptop:creative:portable': '편집용 1.5kg 이하 모델은 GPU TGP가 낮습니다. 무게보다 "외장 모니터 연결"을 기준으로 삼으세요.',
+  'desktop:gaming:portable': '게임용 미니타워는 GPU 길이 제한이 있습니다. 케이스 내부 길이(330mm 이상)를 먼저 확인하세요.'
+};
+
+/* ══════════════════ 상태 ══════════════════ */
+
+var KEYS = {form:'psf.form', purpose:'psf.purpose', budget:'psf.budget', priority:'psf.priority'};
+var state = {form:null, purpose:null, budget:null, priority:null};
+var step = 0;           // 0~3 = 문항, 4 = 결과
+var busy = false;
+var fromResult = false; // 결과에서 조건만 고칠 때는 고른 즉시 결과로 돌아감
+
+function store(k, v){ try{ localStorage.setItem(KEYS[k], v); }catch(e){} }
+function load(k){ try{ return localStorage.getItem(KEYS[k]); }catch(e){ return null; } }
+
+function restore(){
+  var f = load('form'), p = load('purpose'), b = load('budget'), r = load('priority');
+  if (FORM[f]) state.form = f;
+  if (PURPOSE[p]) state.purpose = p;
+  if (b !== null && BUDGET[+b]) state.budget = +b;
+  if (PRIORITY[r]) state.priority = r;
+  var complete = state.form && state.purpose && state.budget !== null && state.priority;
+  step = complete ? 4 : firstEmptyStep();
+}
+
+function firstEmptyStep(){
+  if(!state.form) return 0;
+  if(!state.purpose) return 1;
+  if(state.budget === null) return 2;
+  if(!state.priority) return 3;
+  return 4;
+}
+
+/* ══════════════════ 결과 계산 ══════════════════ */
+
+function buildResult(s){
+  var form = s.form, purpose = s.purpose, tier = s.budget, prio = s.priority;
+  var spec = SPECS[form][purpose][tier];
+  var P = PURPOSE[purpose], F = FORM[form], B = BUDGET[tier], R = PRIORITY[prio];
+
+  var prioText = PRIORITY_CONFLICT[form + ':' + purpose + ':' + prio] || PRIORITY_TEXT[form][prio];
+
+  var checks = [
+    CHECK_OVERRIDE[form + ':' + purpose + ':' + prio] || CHECK_PRIORITY[form][prio],
+    CHECK_PURPOSE[purpose][tier % 3],
+    CHECK_FORM[form]
+  ];
+
+  var rows = [
+    {k:'우선 반영', v: prioText, cls:'prio'},
+    {k:'CPU', v: spec.cpu},
+    {k:'RAM', v: spec.ram},
+    {k:'SSD', v: spec.ssd},
+    {k:'그래픽', v: spec.gpu},
+    {k: form === 'laptop' ? '화면' : '모니터', v: spec.disp},
+    {k: form === 'laptop' ? '무게·배터리' : '파워·케이스', v: spec.body}
+  ];
+
+  var title = P.short + ' ' + F.short;
+  var sub = B.label + ' · ' + R.label + ' 우선';
+  var code = F.code + '·' + P.code + '·' + B.code + '·' + R.code;
+
+  return {
+    form: form, purpose: purpose, tier: tier, priority: prio,
+    title: title, sub: sub, code: code,
+    rows: rows, price: spec.price, note: spec.note || '',
+    trap: TRAPS[form][purpose][tier],
+    checks: checks
+  };
+}
+
+function resultText(r){
+  var lines = [];
+  lines.push('[노트북·PC 스펙 진단] ' + r.title);
+  lines.push('조건: ' + FORM[r.form].label + ' / ' + PURPOSE[r.purpose].label + ' / ' + BUDGET[r.tier].label + ' / ' + PRIORITY[r.priority].label + ' 우선');
+  lines.push('유형 코드: ' + r.code);
+  lines.push('');
+  lines.push('■ 권장 스펙');
+  for(var i=0;i<r.rows.length;i++){ lines.push('· ' + r.rows[i].k + ' — ' + r.rows[i].v); }
+  lines.push('· 예상 실구매가 — ' + r.price);
+  if(r.note){ lines.push(''); lines.push('※ ' + r.note); }
+  lines.push('');
+  lines.push('■ 실무 체크포인트');
+  for(var j=0;j<r.checks.length;j++){ lines.push((j+1) + '. ' + r.checks[j]); }
+  lines.push('');
+  lines.push('■ 피해야 할 함정');
+  lines.push('· ' + r.trap);
+  lines.push('');
+  lines.push('스펙 진단기 — 용도·예산 4문항으로 뽑은 기준입니다.');
+  return lines.join('\n');
+}
+
+/* ══════════════════ 화면 ══════════════════ */
+
+var QUESTIONS = [
+  {key:'form', no:'01', q:'노트북과 데스크탑 중 어느 쪽인가요?', sub:'노트북은 이동성, 데스크탑은 같은 돈에 더 높은 성능과 확장성입니다.',
+   opts:function(){ return [
+     {v:'laptop', t:'노트북', s:'들고 다니거나 자리를 자주 옮김'},
+     {v:'desktop', t:'데스크탑', s:'한 자리에 고정 · 성능과 확장 우선'}
+   ];}},
+  {key:'purpose', no:'02', q:'주로 무엇에 쓰시나요?', sub:'가장 많이 하는 작업 하나만 고르세요. 나머지는 그 위에 얹히는 겁니다.',
+   opts:function(){ return Object.keys(PURPOSE).map(function(k){ return {v:k, t:PURPOSE[k].label, s:PURPOSE[k].sub}; }); }},
+  {key:'budget', no:'03', q:'예산은 어느 정도로 보시나요?', sub:'본체와 모니터·주변기기를 합친 금액으로 생각하시면 됩니다.',
+   opts:function(){ return BUDGET.map(function(b,i){ return {v:String(i), t:b.label, s:b.sub}; }); }},
+  {key:'priority', no:'04', q:'무엇을 가장 우선하시나요?', sub:'같은 예산에서 스펙이 갈리는 지점입니다. 하나만 고르세요.',
+   opts:function(){
+     var d = state.form === 'desktop';
+     return Object.keys(PRIORITY).map(function(k){
+       var p = PRIORITY[k];
+       var sub = (d && p.subDesktop) ? p.subDesktop : p.sub;
+       if(k === 'quiet' && d) sub = p.subDesktop;
+       return {v:k, t:p.label, s:sub};
+     });
+   }}
+];
+
+var ROMAN = ['A','B','C','D','E'];
+
+function renderProgress(){
+  var el = document.getElementById('progress');
+  var labels = ['형태','용도','예산','우선순위'];
+  var html = '';
+  for(var i=0;i<4;i++){
+    var cls = 'seg';
+    if(step === 4) cls += ' done';
+    else if(i < step) cls += ' done';
+    else if(i === step) cls += ' on';
+    html += '<div class="' + cls + '"><span class="sn">' + ('0'+(i+1)).slice(-2) + '</span><span class="sl">' + labels[i] + '</span></div>';
+  }
+  el.innerHTML = html;
+}
+
+function currentValue(key){
+  if(key === 'form') return state.form;
+  if(key === 'purpose') return state.purpose;
+  if(key === 'budget') return state.budget === null ? null : String(state.budget);
+  if(key === 'priority') return state.priority;
+  return null;
+}
+
+function stepHTML(i){
+  var Q = QUESTIONS[i];
+  var opts = Q.opts();
+  var cur = currentValue(Q.key);
+  var h = '';
+  h += '<section class="step">';
+  h += '<div class="qhead"><span class="qno">' + Q.no + '</span><h2>' + Q.q + '</h2></div>';
+  h += '<p class="qsub">' + Q.sub + '</p>';
+  h += '<div class="opts" role="group" aria-label="' + Q.q + '">';
+  for(var k=0;k<opts.length;k++){
+    var o = opts[k];
+    var sel = (cur !== null && String(cur) === String(o.v)) ? ' sel' : '';
+    h += '<button type="button" class="opt' + sel + '" data-v="' + o.v + '">'
+       + '<span class="onum">' + ROMAN[k] + '</span>'
+       + '<span class="obody"><span class="ot">' + o.t + '</span><span class="os">' + o.s + '</span></span>'
+       + '<span class="oarrow" aria-hidden="true">&rarr;</span>'
+       + '</button>';
+  }
+  h += '</div>';
+  h += '<div class="stepfoot">';
+  h += (i > 0)
+     ? '<button type="button" class="linkbtn" data-act="back">&larr; 이전</button>'
+     : '<span class="linkbtn" style="color:var(--muted);opacity:.7">4문항 · 약 20초</span>';
+  h += '<span class="hint">' + ('0'+(i+1)).slice(-2) + ' / 04</span>';
+  h += '</div>';
+  h += '</section>';
+  return h;
+}
+
+function resultHTML(){
+  var r = buildResult(state);
+  var h = '';
+  h += '<section class="res" aria-live="polite">';
+  h += '<div class="reshead"><div><span class="rlabel">진단 결과 · 4/4 문항 반영</span>'
+     + '<h2>' + r.title + '</h2><p class="resSub">' + r.sub + '</p></div>'
+     + '<span class="typeCode" title="유형 코드">' + r.code + '</span></div>';
+
+  h += '<div class="chips">';
+  h += '<button type="button" class="chip" data-goto="0">' + FORM[r.form].label + '<span class="cx">&#9998;</span></button>';
+  h += '<button type="button" class="chip" data-goto="1">' + PURPOSE[r.purpose].label + '<span class="cx">&#9998;</span></button>';
+  h += '<button type="button" class="chip" data-goto="2">' + BUDGET[r.tier].label + '<span class="cx">&#9998;</span></button>';
+  h += '<button type="button" class="chip" data-goto="3">' + PRIORITY[r.priority].label + '<span class="cx">&#9998;</span></button>';
+  h += '</div>';
+
+  /* 권장 스펙 */
+  h += '<div class="sec"><div class="secHead"><span class="secNo">01</span><h3>권장 스펙</h3></div><div class="spec">';
+  for(var i=0;i<r.rows.length;i++){
+    var row = r.rows[i];
+    h += '<div class="specRow ' + (row.cls || '') + '"><span class="specK">' + row.k + '</span><span class="specV">' + row.v + '</span></div>';
+  }
+  h += '<div class="specRow price"><span class="specK">실구매가</span><span class="specV">' + r.price + '</span></div>';
+  h += '</div>';
+  if(r.note) h += '<p class="note">' + r.note + '</p>';
+  h += '</div>';
+
+  /* 체크포인트 */
+  h += '<div class="sec"><div class="secHead"><span class="secNo">02</span><h3>실무 체크포인트 3</h3></div><ol class="checks">';
+  for(var c=0;c<r.checks.length;c++){
+    h += '<li><span class="cn">' + ('0'+(c+1)).slice(-2) + '</span><p>' + r.checks[c] + '</p></li>';
+  }
+  h += '</ol></div>';
+
+  /* 함정 */
+  h += '<div class="sec" style="margin-top:20px"><div class="trap"><span class="tx">AVOID</span><p>' + r.trap + '</p></div></div>';
+
+  /* 액션 */
+  h += '<div class="acts">'
+     + '<button type="button" class="btn" id="copyBtn" data-act="copy">결과 텍스트 복사</button>'
+     + '<button type="button" class="btn ghost" data-act="restart">처음부터 다시</button>'
+     + '</div>';
+
+  h += '</section>';
+  return h;
+}
+
+function render(scrollTop){
+  renderProgress();
+  var v = document.getElementById('view');
+  v.innerHTML = (step >= 4) ? resultHTML() : stepHTML(step);
+  syncCta();
+  bind();
+  if(scrollTop !== false){ window.scrollTo(0, 0); }
+}
+
+/* 결과 화면 CTA — 선택한 형태·용도·예산 조합의 쿠팡 파트너스 링크 하나만 보이게 한다.
+   링크는 파일에 적힌 정적 <a href> 라서 미니앱에서도 그대로 열린다(스크립트로 href 를 만들지 않음). */
+function syncCta(){
+  var box = document.getElementById('resultCta');
+  if(!box) return;
+  var done = (step >= 4) && state.form && state.purpose && state.budget !== null;
+  box.style.display = done ? '' : 'none';
+  var key = done ? (state.form + '-' + state.purpose + '-' + state.budget) : '';
+  var links = box.querySelectorAll('a[data-combo]');
+  for(var i=0;i<links.length;i++){
+    var hit = (links[i].getAttribute('data-combo') === key);
+    if(hit) links[i].removeAttribute('hidden');
+    else links[i].setAttribute('hidden', '');
+  }
+  var foot = box.querySelector('.ctaFoot');
+  if(foot) foot.style.display = done ? '' : 'none';
+}
+
+function bind(){
+  var v = document.getElementById('view');
+  var btns = v.querySelectorAll('[data-v]');
+  for(var i=0;i<btns.length;i++){
+    btns[i].addEventListener('click', onPick);
+  }
+  var back = v.querySelector('[data-act="back"]');
+  if(back) back.addEventListener('click', function(){ fromResult = false; step = Math.max(0, step-1); render(); });
+  var copy = v.querySelector('[data-act="copy"]');
+  if(copy) copy.addEventListener('click', onCopy);
+  var restart = v.querySelector('[data-act="restart"]');
+  if(restart) restart.addEventListener('click', function(){ fromResult = false; step = 0; render(); });
+  var chips = v.querySelectorAll('[data-goto]');
+  for(var c=0;c<chips.length;c++){
+    chips[c].addEventListener('click', function(){
+      step = parseInt(this.getAttribute('data-goto'), 10) || 0;
+      fromResult = true;
+      render();
+    });
+  }
+}
+
+function onPick(){
+  if(busy) return;
+  var key = QUESTIONS[step].key;
+  var raw = this.getAttribute('data-v');
+  var val = (key === 'budget') ? parseInt(raw, 10) : raw;
+
+  this.classList.add('sel');
+  var self = this;
+  busy = true;
+
+  setTimeout(function(){
+    if(key === 'form' && val !== state.form){
+      /* 형태가 바뀌면 우선순위 문구가 달라지므로 값은 유지 */
+      state.form = val;
+    } else {
+      state[key] = val;
+    }
+    store(key, String(val));
+    var complete = state.form && state.purpose && state.budget !== null && state.priority;
+    step = (fromResult && complete) ? 4 : step + 1;
+    fromResult = false;
+    busy = false;
+    render();
+  }, 170);
+}
+
+/* ── 복사 ── */
+/* 이 화면(iPhone 웹뷰)은 클립보드 API 를 거부하므로 클립보드 API 에 기대지 않는다.
+   버튼을 누르면 결과 텍스트를 전체 선택된 상태로 띄우고, 길게 눌러 복사하거나
+   시트 안의 [복사] 를 누르게 한다. */
+function onCopy(){
+  var text = resultText(buildResult(state));
+  showSheet(text);
+}
+
+function selectAllIn(box){
+  try{
+    var range = document.createRange();
+    range.selectNodeContents(box);
+    var sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    box.focus();
+  }catch(e){}
+}
+
+function copyFromBox(box){
+  try{
+    selectAllIn(box);
+    if(document.execCommand && document.execCommand('copy')) return true;
+  }catch(e){}
+  return false;
+}
+
+function showSheet(text){
+  var sh = document.createElement('div');
+  sh.className = 'sheet';
+  sh.innerHTML = '<div class="inner"><h4>결과 텍스트</h4>'
+    + '<p>아래 글을 길게 눌러 <b>전체 선택 → 복사</b>하거나, 아래 [복사] 를 누르세요.</p>'
+    + '<div class="copybox" tabindex="0"></div>'
+    + '<p class="sheetmsg" aria-live="polite"></p>'
+    + '<div class="acts"><button type="button" class="btn" data-copy>복사</button>'
+    + '<button type="button" class="btn ghost" data-close>닫기</button></div></div>';
+  document.body.appendChild(sh);
+  var box = sh.querySelector('.copybox');
+  var msg = sh.querySelector('.sheetmsg');
+  box.textContent = text;
+  selectAllIn(box);
+
+  sh.addEventListener('click', function(e){
+    var t = e.target;
+    if(!t.hasAttribute) return;
+    if(t === sh || t.hasAttribute('data-close')){ sh.remove(); return; }
+    if(t.hasAttribute('data-copy')){
+      var ok = copyFromBox(box);
+      msg.textContent = ok ? '복사됐습니다.' : '자동 복사가 막혔습니다. 글을 길게 눌러 복사해 주세요.';
+    }
+  });
+}
+
+/* ══════════════════ 시작 ══════════════════ */
+
+restore();
+render(false);
+
+/* 검증용 훅 (화면에는 영향 없음) */
+window.__psf = {
+  SPECS: SPECS, TRAPS: TRAPS, PURPOSE: PURPOSE, FORM: FORM, BUDGET: BUDGET, PRIORITY: PRIORITY,
+  CHECK_PURPOSE: CHECK_PURPOSE, CHECK_PRIORITY: CHECK_PRIORITY, CHECK_FORM: CHECK_FORM,
+  CHECK_OVERRIDE: CHECK_OVERRIDE,
+  PRIORITY_TEXT: PRIORITY_TEXT, PRIORITY_CONFLICT: PRIORITY_CONFLICT,
+  buildResult: buildResult, resultText: resultText,
+  html: function(st, stepIdx){
+    var oldS = state, oldT = step;
+    state = st; step = stepIdx;
+    var out = (stepIdx >= 4) ? resultHTML() : stepHTML(stepIdx);
+    state = oldS; step = oldT;
+    return out;
+  },
+  getStep: function(){ return step; },
+  getState: function(){ return state; }
+};
+
+})();
+</script>
+</body>
+</html>
