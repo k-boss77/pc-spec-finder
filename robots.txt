@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://k-boss77.github.io/pc-spec-finder/sitemap.xml
+Sitemap: https://pc-spec-finder.vercel.app/sitemap.xml
+
