@@ -2,7 +2,7 @@
 
 4문항(형태 · 용도 · 예산 · 우선순위)만 고르면 CPU·램·SSD·그래픽·화면 기준의 권장 스펙표와 실무 구매 체크포인트 3가지, 피해야 할 함정 스펙을 보여 주는 무료 진단 도구입니다.
 
-- 공개 주소: https://k-boss77.github.io/pc-spec-finder/
+- 공개 주소(Vercel, 정본): https://pc-spec-finder.vercel.app/
 - 미니앱: `pickle://mini-app?id=4a55c34c-81b1-49df-89ea-c55602712332`
 - 개인 프로젝트입니다. 회사(pcsunup.com) 계정·링크와 섞지 않습니다.
 
